@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#211914"/>
+  <rect x="1" y="1" width="14" height="5" fill="#e69e6a"/>
+  <rect x="1" y="6" width="14" height="4" fill="#f4c486"/>
+  <rect x="1" y="10" width="14" height="2" fill="#4f8082"/>
+  <rect x="1" y="12" width="14" height="3" fill="#425937"/>
+  <!-- Pixel N Seoul Tower Silhouette -->
+  <rect x="7" y="1" width="1" height="2" fill="#b94a38"/>
+  <rect x="7" y="3" width="1" height="1" fill="#f3e2c3"/>
+  <rect x="6" y="4" width="3" height="2" fill="#2b3d42"/>
+  <rect x="7" y="4" width="1" height="1" fill="#ffe08f"/>
+  <rect x="7" y="6" width="1" height="5" fill="#ebe0cd"/>
+  <rect x="5" y="11" width="5" height="2" fill="#3a4a4d"/>
+  <rect x="6" y="11" width="3" height="1" fill="#ffe08f"/>
+</svg>

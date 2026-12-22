@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Pixel City — Strict 16-Bit Retro Pixel UI
+   Default warm sunset palette (overridable per city via worldPack.theme).
+   Strict 0px border-radius, sharp 1-2px borders, zero blur or drop shadows.
+   ========================================================================== */
+
+:root {
+  --bg-void: #14100d;
+  --ui-bg: #211914;
+  --ui-bg-alt: #2d221b;
+  --ui-border-outer: #0f0b08;
+  --ui-border-inner: #b89364;
+  --ui-text: #f3e2c3;
+  --ui-text-muted: #bda482;
+  --ui-accent: #df9a57;
+  --ui-olive: #688044;
+  --ui-teal: #3f6a70;
+  --ui-danger: #b95343;
+  --screen-max-w: 1280px;
+  --screen-max-h: 720px;
+  --screen-fit-w: min(1280px, calc(100vw - 16px), calc((100vh - 60px) * 1.777778));
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--ui-text);
+  font-family: "Courier New", Courier, "Lucida Console", monospace;
+  font-size: 12px;
+  line-height: 1.3;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Main Full-Viewport Shell — Column Layout with External Top HUD Bar */
+.game-shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--bg-void);
+  padding: 6px 8px;
+}
+
+.top-hud-bar {
+  width: var(--screen-fit-w);
+  max-width: var(--screen-max-w);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.hud-title {
+  grid-column: 2;
+  justify-self: center;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.hud-title-svg {
+  display: block;
+  width: 243px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+
+.viewport-frame {
+  position: relative;
+  width: var(--screen-fit-w);
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  max-width: var(--screen-max-w);
+  max-height: min(var(--screen-max-h), calc(100vh - 60px));
+  background-color: #19130f;
+  border: 2px solid var(--ui-border-inner);
+  outline: 2px solid var(--ui-border-outer);
+  overflow: hidden;
+}
+
+/* Pixel-Perfect Canvas */
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+/* Shared Retro Panel Chrome */
+.hud-panel {
+  background-color: var(--ui-bg);
+  border: 1px solid #5a4636;
+  padding: 0 11px;
+  color: var(--ui-text);
+}
+
+/* Top-Left City & Zone Context (External Bar — Clean Uniform 28px Height) */
+.hud-top-left {
+  grid-column: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-city-wrap {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  background-color: #291f18;
+  border: 1px solid var(--ui-border-inner);
+  padding: 0 10px;
+  gap: 7px;
+}
+
+.hud-brand-mark {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--ui-accent);
+  flex-shrink: 0;
+}
+
+.hud-city-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  display: block;
+  height: 26px;
+  margin: 0;
+  background-color: transparent;
+  border: 0;
+  color: var(--ui-accent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  line-height: 26px;
+  padding: 0 14px 0 0;
+  cursor: pointer;
+  outline: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ui-accent) 50%),
+    linear-gradient(135deg, var(--ui-accent) 50%, transparent 50%);
+  background-position: right 4px center, right 0px center;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+
+.hud-city-select::picker-icon {
+  display: none;
+}
+
+.hud-city-select:disabled,
+.hud-city-select.is-single {
+  opacity: 1;
+  padding-right: 0;
+  cursor: default;
+  background-image: none;
+}
+
+.hud-city-select option {
+  background-color: var(--ui-bg);
+  color: var(--ui-text);
+}
+
+.zone-panel {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hud-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: var(--ui-text-muted);
+  flex-shrink: 0;
+}
+
+/* Top-Right Action Toolbar (External Bar — Clean Uniform 28px Height) */
+.hud-top-right {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixel-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 60px;
+  margin: 0;
+  background-color: var(--ui-bg);
+  color: var(--ui-text);
+  border: 1px solid #5a4636;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.08s steps(2), border-color 0.08s steps(2), color 0.08s steps(2);
+}
+
+.pixel-btn:hover {
+  background-color: var(--ui-bg-alt);
+  border-color: var(--ui-accent);
+  color: #ffffff;
+}
+
+.pixel-btn:active,
+.pixel-btn.is-active {
+  background-color: #2f4b4f;
+  border-color: #8fbfc2;
+  color: #f6fbfb;
+}
+
+.btn-hide-ui {
+  border-color: #6b5543;
+  color: var(--ui-text-muted);
+}
+
+.btn-hide-ui:hover {
+  color: #ffffff;
+}
+
+/* Bottom-Left Key Hints */
+.hud-bottom-left {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hints-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 4px 7px;
+}
+
+.hint-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ui-text-muted);
+}
+
+.hint-sep {
+  color: #6b5642;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: var(--ui-bg-alt);
+  color: var(--ui-accent);
+  border: 1px solid var(--ui-border-inner);
+}
+
+/* Pixel City Dialogue Box */
+.dialogue-box {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 20px));
+  background-color: var(--ui-bg);
+  border: 2px solid var(--ui-text);
+  outline: 2px solid var(--ui-border-outer);
+  padding: 10px 12px 8px 12px;
+  z-index: 25;
+  cursor: pointer;
+}
+
+.dialogue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #594533;
+  padding-bottom: 4px;
+  margin-bottom: 7px;
+}
+
+.dialogue-speaker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ui-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.dialogue-page {
+  font-size: 11px;
+  color: var(--ui-text-muted);
+}
+
+.dialogue-text {
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ui-text);
+  white-space: pre-wrap;
+}
+
+.dialogue-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dialogue-hint {
+  font-size: 10px;
+  color: var(--ui-text-muted);
+}
+
+.dialogue-arrow {
+  font-size: 11px;
+  color: var(--ui-accent);
+  animation: pixel-blink 0.65s steps(2, start) infinite;
+}
+
+@keyframes pixel-blink {
+  0% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+/* Touch Controls */
+.touch-controls {
+  display: none;
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.dpad {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  pointer-events: auto;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background-color: rgba(33, 25, 20, 0.86);
+  color: var(--ui-text);
+  border: 2px solid var(--ui-border-inner);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dpad-btn:active,
+.dpad-btn.is-pressed {
+  background-color: var(--ui-accent);
+  color: #14100d;
+}
+
+.dpad-up { top: 0; left: 32px; }
+.dpad-down { bottom: 0; left: 32px; }
+.dpad-left { top: 32px; left: 0; }
+.dpad-right { top: 32px; right: 0; }
+
+.touch-actions {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.touch-act-btn {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+  background-color: rgba(33, 25, 20, 0.9);
+}
+
+.touch-act-primary {
+  border-color: var(--ui-accent);
+  color: var(--ui-accent);
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 720px) {
+  .touch-controls {
+    display: flex;
+  }
+  .hud-bottom-left {
+    display: none;
+  }
+  .dialogue-box {
+    bottom: 114px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hud-top-left,
+  .hud-top-right {
+    gap: 4px;
+  }
+  .pixel-btn,
+  .zone-panel,
+  .hud-city-wrap {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+  .pixel-btn {
+    min-width: 48px;
+  }
+  .hud-city-select {
+    font-size: 10px;
+  }
+  .hud-title-svg {
+    width: 162px;
+    height: 24px;
+  }
+}
+
+/* Clean Fullscreen Artwork Mode (HIDE / SHOW toggle) */
+.game-shell.ui-hidden .hud-hideable {
+  display: none !important;
+}
+
+.game-shell.ui-hidden .top-hud-bar {
+  justify-content: flex-end;
+}
+
+.game-shell.ui-hidden .btn-hide-ui {
+  opacity: 0.5;
+}
+
+.game-shell.ui-hidden .btn-hide-ui:hover {
+  opacity: 1;
+}
