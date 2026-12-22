@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Pixel City — Interactive 16-Bit World Cities</title>
-  <meta name="description" content="Explore iconic world cities rendered in living 16-bit procedural pixel art — including Seoul and Napoli.">
+  <title>حافظیه، شیراز — شهر پیکسلی</title>
+  <meta name="description" content="در حافظیه شیراز قدم بزن: آرامگاه حافظ، کلاه‌فرنگی گدار، نارنجستان و باران بهاری، به سبک پیکسلی ۱۶ بیتی.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pixel City — Interactive 16-Bit World Cities">
-  <meta property="og:description" content="Explore living 16-bit procedural pixel art cities in your browser, including panoramic Seoul and Napoli.">
-  <meta property="og:image" content="assets/seoul/pixel-city-seoul.png">
+  <meta property="og:title" content="حافظیه، شیراز — شهر پیکسلی">
+  <meta property="og:description" content="بازی پیکسلی گردش در حافظیه شیراز با داستان‌های فارسی.">
+  <meta property="og:image" content="assets/pixel-city-shiraz-hafezieh.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14100d">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="engine/style.css?v=1.1.0">
+  <link rel="stylesheet" href="engine/style.css?v=1.2.0">
 </head>
 <body>
   <div id="game-shell" class="game-shell">
@@ -20,97 +21,73 @@
       <div class="hud-top-left hud-hideable">
         <div id="hud-city-wrap" class="hud-city-wrap">
           <span class="hud-brand-mark" aria-hidden="true"></span>
-          <select id="hud-city-select" class="hud-city-select" aria-label="Select city"></select>
+          <select id="hud-city-select" class="hud-city-select" aria-label="انتخاب شهر"></select>
         </div>
       </div>
 
-      <h1 class="hud-title hud-hideable" aria-label="Pixel City">
-        <svg class="hud-title-svg" viewBox="0 0 54 8" width="243" height="36" shape-rendering="crispEdges" role="img" aria-hidden="true">
-          <path fill="#0f0b08" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM8 2h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM8 6h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM13 4h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM11 6h1v1h-1zM15 6h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM17 5h1v1h-1zM17 6h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 1h1v1h-1zM23 2h1v1h-1zM23 3h1v1h-1zM23 4h1v1h-1zM23 5h1v1h-1zM23 6h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM34 1h1v1h-1zM35 1h1v1h-1zM36 1h1v1h-1zM33 2h1v1h-1zM37 2h1v1h-1zM33 3h1v1h-1zM33 4h1v1h-1zM33 5h1v1h-1zM33 6h1v1h-1zM37 6h1v1h-1zM34 7h1v1h-1zM35 7h1v1h-1zM36 7h1v1h-1zM39 1h1v1h-1zM40 1h1v1h-1zM41 1h1v1h-1zM40 2h1v1h-1zM40 3h1v1h-1zM40 4h1v1h-1zM40 5h1v1h-1zM40 6h1v1h-1zM39 7h1v1h-1zM40 7h1v1h-1zM41 7h1v1h-1zM43 1h1v1h-1zM44 1h1v1h-1zM45 1h1v1h-1zM46 1h1v1h-1zM47 1h1v1h-1zM45 2h1v1h-1zM45 3h1v1h-1zM45 4h1v1h-1zM45 5h1v1h-1zM45 6h1v1h-1zM45 7h1v1h-1zM49 1h1v1h-1zM53 1h1v1h-1zM49 2h1v1h-1zM53 2h1v1h-1zM50 3h1v1h-1zM52 3h1v1h-1zM51 4h1v1h-1zM51 5h1v1h-1zM51 6h1v1h-1zM51 7h1v1h-1z"/>
-          <path fill="#ff9e8a" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1z"/>
-          <path fill="#e86452" d="M0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1z"/>
-          <path fill="#bf4436" d="M0 5h1v1h-1zM0 6h1v1h-1z"/>
-          <path fill="#ffe29e" d="M6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM7 1h1v1h-1z"/>
-          <path fill="#f0aa48" d="M7 2h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1z"/>
-          <path fill="#c77f28" d="M7 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1z"/>
-          <path fill="#fff3b0" d="M10 0h1v1h-1zM14 0h1v1h-1zM10 1h1v1h-1zM14 1h1v1h-1z"/>
-          <path fill="#f0cf4d" d="M11 2h1v1h-1zM13 2h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1z"/>
-          <path fill="#c7a026" d="M10 5h1v1h-1zM14 5h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1z"/>
-          <path fill="#c6f0a2" d="M16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM16 1h1v1h-1z"/>
-          <path fill="#7cc466" d="M16 2h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM16 4h1v1h-1z"/>
-          <path fill="#519642" d="M16 5h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1z"/>
-          <path fill="#a6edf5" d="M22 0h1v1h-1zM22 1h1v1h-1z"/>
-          <path fill="#4ec0d6" d="M22 2h1v1h-1zM22 3h1v1h-1zM22 4h1v1h-1z"/>
-          <path fill="#2e90a8" d="M22 5h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1z"/>
-          <path fill="#b5d4ff" d="M33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM32 1h1v1h-1zM36 1h1v1h-1z"/>
-          <path fill="#5d9be3" d="M32 2h1v1h-1zM32 3h1v1h-1zM32 4h1v1h-1z"/>
-          <path fill="#3b73bd" d="M32 5h1v1h-1zM36 5h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1z"/>
-          <path fill="#dfc2ff" d="M38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM39 1h1v1h-1z"/>
-          <path fill="#a878e3" d="M39 2h1v1h-1zM39 3h1v1h-1zM39 4h1v1h-1z"/>
-          <path fill="#7d50ba" d="M39 5h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1z"/>
-          <path fill="#ffb8d9" d="M42 0h1v1h-1zM43 0h1v1h-1zM44 0h1v1h-1zM45 0h1v1h-1zM46 0h1v1h-1zM44 1h1v1h-1z"/>
-          <path fill="#e66ba6" d="M44 2h1v1h-1zM44 3h1v1h-1zM44 4h1v1h-1z"/>
-          <path fill="#ba457e" d="M44 5h1v1h-1zM44 6h1v1h-1z"/>
-          <path fill="#ffe6b5" d="M48 0h1v1h-1zM52 0h1v1h-1zM48 1h1v1h-1zM52 1h1v1h-1z"/>
-          <path fill="#f2a458" d="M49 2h1v1h-1zM51 2h1v1h-1zM50 3h1v1h-1zM50 4h1v1h-1z"/>
-          <path fill="#cc7931" d="M50 5h1v1h-1zM50 6h1v1h-1z"/>
-        </svg>
-      </h1>
+      <h1 class="hud-title hud-hideable"><span class="hud-title-text">حافظیه، شیراز</span></h1>
 
       <div class="hud-top-right">
-        <button id="btn-guide" class="pixel-btn hud-hideable" type="button" title="Show or hide controls guide">GUIDE</button>
-        <button id="btn-hide-ui" class="pixel-btn btn-hide-ui" type="button" title="Hide or show HUD (H)">HIDE</button>
+        <button id="btn-guide" class="pixel-btn hud-hideable" type="button" title="نمایش یا پنهان کردن راهنمای کنترل‌ها">راهنما</button>
+        <button id="btn-hide-ui" class="pixel-btn btn-hide-ui" type="button" title="پنهان یا نمایش نوار بازی (H)">پنهان</button>
       </div>
     </header>
 
     <!-- Main Unobstructed Pixel Canvas Viewport -->
     <div id="viewport-frame" class="viewport-frame">
-      <canvas id="game-canvas" aria-label="Pixel City interactive world"></canvas>
+      <canvas id="game-canvas" aria-label="جهان تعاملی حافظیه شیراز"></canvas>
 
       <!-- Bottom-Left Key Hints (toggled via GUIDE button) -->
       <div id="hud-hints" class="hud-bottom-left hud-hideable hidden">
         <div class="hud-panel hints-panel">
-          <span class="hint-item"><kbd>WASD</kbd>/<kbd>ARROWS</kbd> Move</span>
+          <span class="hint-item"><kbd>WASD</kbd>/<kbd>&#8592;&#8593;&#8594;&#8595;</kbd> حرکت</span>
           <span class="hint-sep">|</span>
-          <span class="hint-item"><kbd>SHIFT</kbd> Run</span>
+          <span class="hint-item"><kbd>Shift</kbd> دویدن</span>
           <span class="hint-sep">|</span>
-          <span class="hint-item"><kbd>SPACE</kbd>/<kbd>E</kbd> Explore</span>
+          <span class="hint-item"><kbd>Space</kbd>/<kbd>E</kbd> کنش و خواندن داستان</span>
           <span class="hint-sep">|</span>
-          <span class="hint-item"><kbd>H</kbd> Hide UI</span>
+          <span class="hint-item"><kbd>H</kbd> پنهان کردن نوار</span>
         </div>
+      </div>
+
+      <!-- Persian interaction prompt near a landmark -->
+      <div id="hud-prompt" class="hud-prompt hidden" aria-live="polite">
+        <span class="prompt-name"></span>
+        <span class="prompt-act">برای خواندن داستان «کنش» را بزن</span>
       </div>
 
       <!-- Pixel City Typewriter Dialogue Box -->
       <div id="dialogue-box" class="dialogue-box hidden" role="dialog" aria-live="polite">
         <div class="dialogue-header">
           <span id="dialogue-speaker" class="dialogue-speaker"></span>
-          <span id="dialogue-page" class="dialogue-page">1/1</span>
+          <span id="dialogue-page" class="dialogue-page">۱/۱</span>
         </div>
         <div id="dialogue-text" class="dialogue-text"></div>
         <div class="dialogue-footer">
-          <span class="dialogue-hint">[SPACE / E]</span>
+          <span class="dialogue-hint">برای ادامه لمس کن یا «کنش» را بزن</span>
           <span id="dialogue-arrow" class="dialogue-arrow">&#9660;</span>
         </div>
       </div>
 
-      <!-- Mobile / Touch D-Pad (shown on coarse pointers / narrow viewports) -->
-      <div id="touch-controls" class="touch-controls hud-hideable" aria-label="Touch controls">
-        <div class="dpad">
-          <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="Move Up">&#9650;</button>
-          <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="Move Left">&#9664;</button>
-          <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="Move Right">&#9654;</button>
-          <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="Move Down">&#9660;</button>
-        </div>
-        <div class="touch-actions">
-          <button id="touch-sprint" class="pixel-btn touch-act-btn" type="button">RUN</button>
-          <button id="touch-interact" class="pixel-btn touch-act-btn touch-act-primary" type="button">ACT</button>
-        </div>
+    </div>
+
+    <!-- Mobile / Touch D-Pad (shown on coarse pointers / narrow viewports) -->
+    <div id="touch-controls" class="touch-controls hud-hideable" aria-label="کنترل‌های لمسی" dir="ltr">
+      <div class="dpad">
+        <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="بالا">&#9650;</button>
+        <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="چپ">&#9664;</button>
+        <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="راست">&#9654;</button>
+        <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="پایین">&#9660;</button>
+      </div>
+      <div class="touch-actions">
+        <button id="touch-sprint" class="pixel-btn touch-act-btn" type="button" aria-label="دویدن (نگه دار)">دویدن</button>
+        <button id="touch-interact" class="pixel-btn touch-act-btn touch-act-primary" type="button" aria-label="کنش">کنش</button>
       </div>
     </div>
   </div>
 
   <!-- City-Agnostic PixelCity Engine -->
-  <script src="engine/core.js?v=1.1.0"></script>
+  <script src="engine/core.js?v=1.2.0"></script>
   <script src="engine/draw-utils.js?v=1.0.0"></script>
   <script src="engine/kits/raster-kit.js?v=1.0.0"></script>
   <script src="engine/composer.js?v=1.0.0"></script>
@@ -120,12 +97,12 @@
   <script src="engine/kits/arch-kit.js?v=1.0.0"></script>
   <script src="engine/kits/foliage-kit.js?v=1.0.0"></script>
   <script src="engine/effects-kit.js?v=1.1.0"></script>
-  <script src="engine/world.js?v=1.0.0"></script>
+  <script src="engine/world.js?v=1.2.0"></script>
   <script src="engine/entities.js?v=1.0.0"></script>
-  <script src="engine/renderer.js?v=1.1.0"></script>
+  <script src="engine/renderer.js?v=1.2.0"></script>
 
   <!-- Lightweight World Catalog (City World Packs Loaded Lazily On Demand) -->
   <script src="engine/world-loader.js?v=1.0.0"></script>
-  <script src="worlds/manifest.js?v=1.13.0"></script>
+  <script src="worlds/manifest.js?v=1.14.0"></script>
 </body>
 </html>

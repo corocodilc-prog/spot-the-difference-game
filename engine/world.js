@@ -104,7 +104,27 @@
       this.zoom = levels[safeIdx] || 1;
       this.viewW = cfg.width / this.zoom;
       this.viewH = cfg.height / this.zoom;
+      // Portrait: keep the full world height and crop a narrower window
+      // (same idea as the 9:16 capture: full height, horizontal pan).
+      const aspect = this.aspect;
+      if (aspect > 0 && aspect < this.viewW / this.viewH) {
+        this.viewW = Math.max(160, Math.round(this.viewH * aspect));
+      }
       this._clamp();
+    },
+
+    aspect: 0,
+
+    setAspect(aspect) {
+      const next = (aspect > 0 && isFinite(aspect)) ? aspect : 0;
+      if (Math.abs(next - this.aspect) < 0.001) return false;
+      const cx = this.x + this.viewW * 0.5;
+      const cy = this.y + this.viewH * 0.5;
+      this.aspect = next;
+      if (!PixelCity.activeWorld) return true;
+      this.setZoomIndex(this.zoomIndex);
+      this.snapTo(cx, cy);
+      return true;
     },
 
     snapTo(tx, ty) {
@@ -130,6 +150,11 @@
       this.y = MathUtils.clamp(this.y, 0, maxY);
     }
   };
+
+  function toFaDigits(str) {
+    return String(str).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  }
+  PixelCity.toFaDigits = toFaDigits;
 
   const DialogueSystem = {
     active: false,
@@ -209,7 +234,7 @@
 
     _syncPageLabel() {
       if (this.elPage && this.landmark) {
-        this.elPage.textContent = (this.pageIndex + 1) + '/' + this.landmark.pages.length;
+        this.elPage.textContent = toFaDigits((this.pageIndex + 1) + '/' + this.landmark.pages.length);
       }
     },
 

@@ -116,18 +116,34 @@
       }
       this.bufferCtx.imageSmoothingEnabled = false;
 
-      this.resize();
+      this.resize(true);
       if (!this._resizeBound) {
-        window.addEventListener('resize', () => this.resize());
+        const onResize = () => this.resize(false);
+        window.addEventListener('resize', onResize);
+        window.addEventListener('orientationchange', () => setTimeout(onResize, 120));
+        if (typeof ResizeObserver === 'function') {
+          new ResizeObserver(onResize).observe(displayCanvas.parentElement || displayCanvas);
+        }
         this._resizeBound = true;
       }
     },
 
-    resize() {
+    resize(snap) {
       if (!this.displayCanvas || !PixelCity.activeWorld) return;
       const cfg = getConfig();
-      const targetW = cfg.viewportWidth || 1280;
-      const targetH = cfg.viewportHeight || 720;
+      syncLayoutMode();
+      // Match the camera window to the frame's shape. A frame narrower than the
+      // world (portrait phone) shows a full-height window that follows the player.
+      const frame = this.displayCanvas.parentElement || this.displayCanvas;
+      const fw = frame.clientWidth;
+      const fh = frame.clientHeight;
+      const worldAspect = cfg.width / cfg.height;
+      const frameAspect = (fw > 0 && fh > 0) ? fw / fh : worldAspect;
+      const changed = Camera.setAspect(frameAspect < worldAspect - 0.02 ? frameAspect : 0);
+      if ((changed || snap) && EntityPool.player) Camera.snapTo(EntityPool.player.x, EntityPool.player.y);
+      const portrait = Camera.aspect > 0;
+      const targetW = portrait ? Math.round(Camera.viewW) : (cfg.viewportWidth || 1280);
+      const targetH = portrait ? Math.round(Camera.viewH) : (cfg.viewportHeight || 720);
       if (this.displayCanvas.width !== targetW || this.displayCanvas.height !== targetH) {
         this.displayCanvas.width = targetW;
         this.displayCanvas.height = targetH;
@@ -358,7 +374,7 @@
       this._preparedEffects = null;
       PixelCity.activeWorld = pack;
       applyWorldTheme(pack.theme);
-      document.title = 'Pixel City — ' + (pack.name || pack.title || pack.id);
+      document.title = (pack.name || pack.title || pack.id) + ' — شهر پیکسلی';
       // SpriteAtlas.init and EntityPool.init each dispose their previous contents.
       this.init();
       return pack;
@@ -449,7 +465,7 @@
       const handleHideUI = () => {
         this.uiHidden = !this.uiHidden;
         this.elViewport.classList.toggle('ui-hidden', this.uiHidden);
-        this.elBtnHideUI.textContent = this.uiHidden ? 'SHOW' : 'HIDE';
+        this.elBtnHideUI.textContent = this.uiHidden ? 'نمایش' : 'پنهان';
         SoundEngine.click();
       };
 
@@ -524,7 +540,7 @@
         const manifestEntry = PixelCity.getManifestEntry(id);
         const name = (pack && pack.name) || (manifestEntry && manifestEntry.name) || id;
         const country = (pack && pack.country) || (manifestEntry && manifestEntry.country) || '';
-        const label = country ? (name + ', ' + country) : name;
+        const label = country ? (name + '، ' + country) : name;
         const opt = document.createElement('option');
         opt.value = id;
         opt.textContent = String(label).toUpperCase();
@@ -562,6 +578,23 @@
       return best;
     },
 
+    _promptFor: undefined,
+
+    _syncPrompt() {
+      const el = this.elPrompt || (this.elPrompt = document.getElementById('hud-prompt'));
+      if (!el) return;
+      const lm = DialogueSystem.active ? null : this.nearbyLandmark;
+      if (lm === this._promptFor) return;
+      this._promptFor = lm;
+      if (lm) {
+        const name = el.querySelector('.prompt-name');
+        if (name) name.textContent = lm.name;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    },
+
     _syncHUD() {
       if (!this.elZone || !EntityPool.player) return;
       const zone = CollisionSystem.getZoneName(EntityPool.player.x, EntityPool.player.y);
@@ -590,10 +623,29 @@
       DialogueSystem.update(dt);
       this.nearbyLandmark = this._findNearbyLandmark();
       this._syncHUD();
+      this._syncPrompt();
 
       Renderer.render(this.elapsed, this.nearbyLandmark);
     }
   };
+
+  // Portrait whenever the window is taller than wide; landscape otherwise.
+  function syncLayoutMode() {
+    const root = document.documentElement;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    root.classList.toggle('is-portrait', h > w);
+    root.style.setProperty('--app-h', h + 'px');
+    // Portrait: the thumb pad sits under the world window instead of over it.
+    const pad = document.getElementById('touch-controls');
+    const frame = document.getElementById('viewport-frame');
+    const shell = document.getElementById('game-shell');
+    if (pad && frame && shell) {
+      const home = h > w ? shell : frame;
+      if (pad.parentElement !== home) home.appendChild(pad);
+    }
+  }
+  syncLayoutMode();
 
   const _appliedThemeKeys = [];
   function applyWorldTheme(theme) {

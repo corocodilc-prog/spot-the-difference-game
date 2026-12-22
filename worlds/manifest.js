@@ -16,6 +16,6 @@
   }
 
   global.PixelCity.registerManifest([
-    city('shiraz-hafezieh', 'Hafezieh, Shiraz', 'Iran', 'Tomb of Hafez, Godard Pavilion, Orange Gardens & Spring Rain', standard, street, '1.1.0')
+    city('shiraz-hafezieh', 'حافظیه، شیراز', 'ایران', 'آرامگاه حافظ، کلاه‌فرنگی گدار، نارنجستان و باران بهاری', standard, street, '1.2.0')
   ]);
 })(window);

@@ -30,11 +30,11 @@
   };
 
   const walkableZones = [
-    zone('courtyard', 'Hafezieh Rain-Soaked Courtyard', 150, 586, 950, 126),
-    zone('courtyard_west', 'Orange Grove Walk', 20, 640, 220, 72),
-    zone('terrace_steps', 'Tomb Terrace Steps', 500, 480, 590, 110),
-    zone('west_walk', 'West Garden Walk beside the Arcade', 180, 476, 330, 112),
-    zone('east_walk', 'East Garden Walk beside the Arcade', 1080, 476, 120, 104)
+    zone('courtyard', 'حیاط باران‌خورده حافظیه', 150, 586, 950, 126),
+    zone('courtyard_west', 'گذرگاه نارنجستان', 20, 640, 220, 72),
+    zone('terrace_steps', 'پله‌های سکوی آرامگاه', 500, 480, 590, 110),
+    zone('west_walk', 'گذرگاه غربی باغ کنار رواق', 180, 476, 330, 112),
+    zone('east_walk', 'گذرگاه شرقی باغ کنار رواق', 1080, 476, 120, 104)
   ];
 
   const config = {
@@ -42,7 +42,7 @@
     height: 720,
     zoomLevels: [1],
     defaultZoomIndex: 0,
-    defaultZoneName: 'Hafezieh, Tomb of Hafez, Shiraz',
+    defaultZoneName: 'حافظیه، آرامگاه حافظ، شیراز',
     palette,
     spawn: { x: 760, y: 660, dir: 'up' },
     perspective: { minY: 470, maxY: 712, minScale: 1.4, maxScale: 2.15 },
