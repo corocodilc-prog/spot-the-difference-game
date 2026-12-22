@@ -506,3 +506,6 @@ kbd {
 .game-shell.ui-hidden .btn-hide-ui:hover {
   opacity: 1;
 }
+
+/* Persian stories */
+.dialogue-text,.dialogue-speaker{direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;line-height:1.7;}
